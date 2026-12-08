@@ -14,7 +14,9 @@ import { cupSVG } from './cup.js';
 
 const KEY = 'coffee-cup-race-v2';
 // Same team as the reference app; Kim is the leader (boss).
-const DEFAULT_NAMES = ['Kim', 'Thanh', 'Giang', 'Hieu', 'Quang', 'Nam', 'Thinh', 'Nhung', 'Cuc', 'Tlinh', 'Mlinh'];
+const DEFAULT_NAMES = ['Kim', 'Thanh', 'Giang', 'Hieu', 'Quang', 'Nam', 'Thinh', 'Nhung', 'Cuc', 'S Linh', 'B Linh'];
+// names used by earlier versions, so a browser that saved them shows the new ones
+const RENAMED = { Tlinh: 'S Linh', Mlinh: 'B Linh', 'Small Linh': 'S Linh', 'Big Linh': 'B Linh' };
 const COLORS = ['#e76f51', '#2a9d8f', '#e9b949', '#8e7dbe', '#f4a261', '#3a86ff', '#ff4d8d', '#06d6a0', '#a1887f', '#118ab2', '#ef476f', '#7cb518', '#ff9f1c', '#6a4c93', '#00b4d8', '#d4a373'];
 const STEP_ICONS = ['👥', '🧾', '🏁', '💰'];
 const STEP_KEYS = ['step_players', 'step_order', 'step_race', 'step_settle'];
@@ -58,6 +60,7 @@ function load() {
       const s = { ...defaultState(), ...JSON.parse(raw) };
       // only two race lengths exist; a length saved by an older version maps to the nearest one
       s.raceDur = +s.raceDur && s.raceDur <= 20000 ? RACE_SHORT : RACE_LONG;
+      s.players.forEach((p) => (p.name = RENAMED[p.name] ?? p.name));
       return s;
     }
   } catch {
