@@ -502,7 +502,9 @@ summary { cursor: pointer; font-weight: 700; }
 }
 @media (max-width: 640px) {
   .steps .lbl { display: none; }
-  .step { padding: 6px 10px 6px 6px; }
+  .steps { gap: 4px; padding: 0 10px; }
+  .step { flex: 0 1 auto; min-width: 0; gap: 5px; padding: 5px 8px 5px 5px; }
+  .step-line { min-width: 0; }
   .order { grid-template-columns: 1fr auto; }
   .order .o-name, .order select { grid-column: 1 / -1; }
   .inputs-2 { grid-template-columns: 1fr; }
