@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>☕ Coffee Cup Race — Who’s buying coffee today?</title>
+    <meta name="description" content="Race coffee cups to pick the 2 people who pay, then split the bill down to the last đồng." />
+    <meta name="theme-color" content="#a0522d" />
+    <meta property="og:title" content="☕ Coffee Cup Race — Who’s buying coffee today?" />
+    <meta property="og:description" content="An F1-style coffee cup race with banana peels and a big comeback picks 2 payers, then splits the Starbucks bill exactly." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">☕</span>
+        <div>
+          <h1 data-i18n="title">Coffee Cup Race</h1>
+          <p data-i18n="subtitle"></p>
+        </div>
+      </div>
+      <div class="tools">
+        <button id="btnSound" class="icon-btn" type="button">🔊</button>
+        <button id="btnTheme" class="icon-btn" type="button">🌙</button>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="vi">VI</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ko">KO</button>
+        </div>
+      </div>
+    </header>
+    <nav class="steps" id="steps" aria-label="steps"></nav>
+    <main id="view"></main>
+    <footer class="foot"><span data-i18n="footer"></span> · <a href="tests.html">tests</a></footer>
+    <div id="toast" role="status"></div>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <script>
+      // Double-clicking index.html opens it as file:// (or a preview as data:), where browsers block ES modules.
+      // Explain what to do instead of showing a blank page.
+      if (!/^https?:$/.test(location.protocol)) {
+        document.getElementById('view').innerHTML =
+          '<section class="card"><h2>⚠️ Please open this app through its web address</h2>' +
+          '<p>Browsers block this app when <code>index.html</code> is opened by double-clicking. ' +
+          'Open the live website link (<b>…netlify.app</b>) instead, or serve this folder with any local web server ' +
+          '(e.g. VS Code <i>Live Server</i> or <code>npx serve .</code>).</p>' +
+          '<p class="muted">Đừng bấm đúp file index.html. Hãy mở app bằng link web (…netlify.app).</p></section>';
+      }
+    </script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
